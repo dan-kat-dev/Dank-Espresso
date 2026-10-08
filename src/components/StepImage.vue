@@ -4,7 +4,7 @@
  * so the layout is final before any artwork exists — swap in real images by
  * setting `image` in src/data/steps.ts and nothing else changes.
  *
- * Pro tips ride on top as tap-to-open bubbles: plain tips share one "Tip"
+ * Pro tips ride on top as tap-to-open bubbles: plain tips share one "Pro tip"
  * pill in the corner, tips with `at: [x, y]` get their own dot on that spot.
  */
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -138,7 +138,7 @@ onBeforeUnmount(() => listen(false))
           stroke-linejoin="round"
         />
       </svg>
-      {{ cornerTips.length > 1 ? `${cornerTips.length} tips` : 'Tip' }}
+      {{ cornerTips.length > 1 ? `${cornerTips.length} pro tips` : 'Pro tip' }}
     </button>
 
     <Transition name="tip">

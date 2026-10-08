@@ -34,7 +34,7 @@ alternating left/right layout all follow automatically.
     'Turn the handle right until it points straight at you.',
   ],
   warning: 'Snug, not tight.',       // optional — ALWAYS shown
-  tips: [                            // optional — behind a "Tip" bubble on the image
+  tips: [                            // optional — behind a "Pro tip" bubble on the image
     'Look under the machine to see the slots.',
     { text: 'Pinned tip.', at: [62, 40] },  // own dot at x%, y% of the photo
   ],
@@ -61,7 +61,7 @@ checking the water tank.
 - **`warning`** shows in both modes, every time. Keep it to things that damage
   the machine, hurt someone, or ruin the shot, in one short line.
 - **`tips`** are nice-to-know extras like dialing in. Plain strings share one
-  "Tip" pill in the image's corner. Add `at: [x, y]` (percent of the image) to
+  "Pro tip" pill in the image's corner. Add `at: [x, y]` (percent of the image) to
   pin a tip to a spot in the photo once the real pictures exist.
 
 The original narrated walkthroughs the steps were written from are in

@@ -14,7 +14,7 @@
  *              equipment, hurt someone, or ruin the shot if missed. One line.
  *              Has a why worth explaining? Use `{ title, details }` instead of
  *              a string: the title shows, the details open when it's tapped.
- *   tips     — optional pro tips. Hidden behind a little "Tip" bubble on the
+ *   tips     — optional pro tips. Hidden behind a little "Pro tip" bubble on the
  *              picture. Nice-to-know, never required.
  *
  * Images: drop files into `public/images/` and set `image: '/images/foo.png'`.
@@ -30,7 +30,7 @@
  */
 
 /**
- * A pro tip. A plain string goes in the step's shared "Tip" bubble (bottom
+ * A pro tip. A plain string goes in the step's shared "Pro tip" bubble (bottom
  * right of the picture). Give it `at: [x, y]` — percent across / down the
  * image — to pin its own bubble on a spot in the photo instead.
  */
