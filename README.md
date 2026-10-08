@@ -96,5 +96,5 @@ are what create the depth).
 
 ## Theme
 
-Six colors and two fonts at the top of [`src/style.css`](src/style.css). Change
+Seven colors and two fonts at the top of [`src/style.css`](src/style.css). Change
 them and the whole site follows.

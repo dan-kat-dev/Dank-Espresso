@@ -17,8 +17,11 @@ const detailsId = useId()
 </script>
 
 <template>
-  <!-- Short, loud, nothing else. The why, if there is one, is a tap away. -->
-  <div role="note" class="rounded-xl bg-paper ring-2 ring-mignon">
+  <!--
+    Short, loud, nothing else. The why, if there is one, is a tap away.
+    Black with a hazard-yellow sign: the one thing on the page that isn't orange.
+  -->
+  <div role="note" class="rounded-xl bg-ink text-paper shadow-md">
     <component
       :is="details ? 'button' : 'p'"
       v-bind="details && { type: 'button', 'aria-expanded': open, 'aria-controls': detailsId }"
@@ -27,7 +30,7 @@ const detailsId = useId()
       @click="open = !open"
     >
       <svg viewBox="0 0 24 24" class="mt-px size-5 shrink-0" aria-hidden="true">
-        <path d="M12 2.5 23 21.5H1Z" class="fill-mignon" stroke-linejoin="round" />
+        <path d="M12 2.5 23 21.5H1Z" class="fill-hazard" stroke-linejoin="round" />
         <path d="M12 9v6" class="stroke-ink" stroke-width="2.2" stroke-linecap="round" />
         <circle cx="12" cy="18.2" r="1.25" class="fill-ink" />
       </svg>
@@ -37,7 +40,7 @@ const detailsId = useId()
       <svg
         v-if="details"
         viewBox="0 0 12 12"
-        class="mt-1 ml-auto size-3.5 shrink-0 text-mignon transition-transform duration-300"
+        class="mt-1 ml-auto size-3.5 shrink-0 text-hazard transition-transform duration-300"
         :class="open && 'rotate-180'"
         aria-hidden="true"
       >
@@ -60,7 +63,7 @@ const detailsId = useId()
       :inert="!open"
     >
       <div class="overflow-hidden">
-        <p class="pr-4 pb-3 pl-12 leading-relaxed text-ink/90 text-pretty">{{ details }}</p>
+        <p class="pr-4 pb-3 pl-12 leading-relaxed text-paper/85 text-pretty">{{ details }}</p>
       </div>
     </div>
   </div>
