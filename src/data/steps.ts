@@ -157,7 +157,10 @@ export const steps: Step[] = [
     id: 'load-grinder',
     title: 'Switch on the grinder and add the beans',
     details: [
-      'The grinder’s power switch is at the bottom back corner of the right side. Flip it on.',
+      {
+        text: 'Turn on the grinder.',
+        note: 'The power switch is on the right side, in the bottom back corner.',
+      },
       'Pour the weighed beans into the grinder.',
       'Place the lid back on top of the hopper.',
     ],
