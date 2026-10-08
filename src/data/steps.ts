@@ -214,11 +214,11 @@ export const steps: Step[] = [
   },
   {
     id: 'pre-tamp',
-    title: 'Press lightly, then lift off the funnel',
+    title: 'Light tamp, remove the funnel',
     details: [
       'Set the portafilter flat on the counter, funnel still on.',
-      'Rest the tamper on the grounds and press gently — just enough to get them below the funnel’s lip, so nothing spills.',
-      'Lift the funnel off.',
+      'Gently rest the tamper on the grounds — just enough to get them below the funnel’s lip, so nothing will spill.',
+      'Remove the funnel.',
     ],
     image: '/images/pre-tamp.jpg',
     imageRatio: '3/4',
