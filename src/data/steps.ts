@@ -196,7 +196,7 @@ export const steps: Step[] = [
     title: 'Grind',
     meta: '~15 s',
     details: [
-      'Rest the portafilter in the fork under the grinder. The funnel’s gap lines up with the spout.',
+      'Rest the portafilter in the fork under the grinder. The funnel’s gap lines up with the button.',
       {
         text: 'Hold it level and nudge it forward until the basket rim presses the black rubber button, which will start the grinding.',
         note: 'One press is enough. Let go — no need to hold it in.',
