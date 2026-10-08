@@ -12,6 +12,8 @@
  *              other. Keep each one short; the picture does the describing.
  *   warning  — ALWAYS visible in both modes. Only for things that break the
  *              equipment, hurt someone, or ruin the shot if missed. One line.
+ *              Has a why worth explaining? Use `{ title, details }` instead of
+ *              a string: the title shows, the details open when it's tapped.
  *   tips     — optional pro tips. Hidden behind a little "Tip" bubble on the
  *              picture. Nice-to-know, never required.
  *
@@ -40,6 +42,12 @@ export type Tip = string | { text: string; at?: [number, number] }
  */
 export type Detail = string | { text: string; note: string }
 
+/**
+ * A warning. A plain string is the whole thing. Give it `details` and the
+ * title becomes tappable, opening the explanation underneath.
+ */
+export type Warning = string | { title: string; details: string }
+
 export interface Step {
   /** Used for the URL hash / anchor link. Keep it kebab-case. */
   id: string
@@ -50,7 +58,7 @@ export interface Step {
   /** The sub-steps, in order. One short sentence each. */
   details: Detail[]
   /** Always shown. Equipment damage, safety, or "this ruins it" only. */
-  warning?: string
+  warning?: Warning
   /** Optional pro tips, tucked behind a bubble on the image. */
   tips?: Tip[]
   /** Path under /public, e.g. '/images/grind.png'. Omit for a placeholder. */
@@ -76,7 +84,7 @@ export interface Fix {
   /** The sub-steps, in order. One short sentence each. */
   details: Detail[]
   /** Equipment damage, safety, or "this ruins it" only. */
-  warning?: string
+  warning?: Warning
 }
 
 export const gear = {
@@ -153,8 +161,11 @@ export const steps: Step[] = [
       'Pour the weighed beans into the grinder.',
       'Place the lid back on top of the hopper.',
     ],
-    warning:
-      'Leave the black knob on the top right alone — it should already be set. Using a different bean? Turning it even a fraction of a millimeter makes a big difference.',
+    warning: {
+      title: 'Don’t touch the black knob!',
+      details:
+        'It adjusts the grind size, and it should already be tuned for the beans currently in use. If you’re tuning for a new bean, be sure to move it in very small amounts — like a single millimeter at a time! I usually find success between “0” (for lighter roasts) and “0.5” (for darker roasts).',
+    },
     tips: [
       'The grind knob is only for dialing in or switching beans. Move it a little at a time.',
     ],

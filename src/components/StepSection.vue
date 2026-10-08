@@ -58,7 +58,7 @@ const revealEl = useReveal()
       </h2>
 
       <!-- Warnings show in every mode. -->
-      <WarningNote v-if="step.warning" class="mt-5">{{ step.warning }}</WarningNote>
+      <WarningNote v-if="step.warning" class="mt-5" :warning="step.warning" />
 
       <div
         v-if="step.details.length"

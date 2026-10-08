@@ -42,7 +42,7 @@ const revealEl = useReveal()
 
         <DetailList class="mt-4" :lines="item.details" />
 
-        <WarningNote v-if="item.warning" class="mt-5">{{ item.warning }}</WarningNote>
+        <WarningNote v-if="item.warning" class="mt-5" :warning="item.warning" />
       </article>
     </div>
   </section>
