@@ -155,7 +155,7 @@ export const steps: Step[] = [
   },
   {
     id: 'load-grinder',
-    title: 'Switch on the grinder and add the beans',
+    title: 'Prepare the grinder',
     details: [
       {
         text: 'Turn on the grinder.',
