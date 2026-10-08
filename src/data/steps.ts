@@ -197,7 +197,10 @@ export const steps: Step[] = [
     meta: '~15 s',
     details: [
       'Rest the portafilter in the fork under the grinder. The funnel’s gap lines up with the spout.',
-      'Hold it level and nudge it forward until the basket rim presses the black rubber button. Grinding starts.',
+      {
+        text: 'Hold it level and nudge it forward until the basket rim presses the black rubber button, which will start the grinding.',
+        note: 'One press is enough. Let go — no need to hold it in.',
+      },
       'It runs about 15 seconds. The sound changes once all the beans are through.',
     ],
     tips: [
