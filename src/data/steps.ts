@@ -180,9 +180,11 @@ export const steps: Step[] = [
     id: 'portafilter',
     title: 'Set up the portafilter',
     details: [
-      'Take the portafilter with the open bottom — just a ring on a handle.',
-      'Drop in a clean basket. Right way up = the two locking tabs face up.',
-      'Fit the funnel on top with its gap facing forward, away from the handle.',
+      'Place the metal basket into the portafilter.',
+      {
+        text: 'Put the plastic funnel on top of the basket.',
+        note: 'Line up the notches. The opening should point away from the handle.',
+      },
     ],
     image: '/images/portafilter.jpg',
     imageRatio: '3/4',
