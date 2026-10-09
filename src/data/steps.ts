@@ -230,7 +230,7 @@ export const steps: Step[] = [
     title: 'Level',
     details: [
       'Set the leveler gently on the basket.',
-      'Spin it counterclockwise until it stops and sits on the basket rim.',
+      'Spin it clockwise until it stops and sits on the basket rim.',
       'Lift it off.',
     ],
     tips: ['The leveler’s depth is already set. Only change it when dialing in a new bean.'],
