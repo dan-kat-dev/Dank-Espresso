@@ -111,12 +111,17 @@ The section stays hidden until it's set up:
 1. Make a free Supabase project.
 2. In its **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql). It
    creates the bucket and the limits: 25 MB per file, photos/videos only, **40
-   files total**, and no deleting or replacing by visitors. Supabase enforces
+   files total**, and no replacing a file once it's up. Supabase enforces
    these, so editing the page can't get around them.
+
+   Anyone can delete a file too, but the site only shows a delete button (with
+   a confirm dialog) on the dev server, `npm run dev`, never on the deployed
+   site.
 3. Copy `.env.example` to `.env.local` and fill in the project URL and anon
    (publishable) key from **Project Settings → API**. Set the same two
    variables wherever the site is built for production.
 
-To moderate, open **Storage → brews** in the dashboard and delete files. That
+To moderate, run `npm run dev` and use the delete button on a tile, or delete
+files under **Storage → brews** in the dashboard. That
 also frees up room under the 40-file cap. To change the cap, edit the `40` in
 `setup.sql` and run it again.
