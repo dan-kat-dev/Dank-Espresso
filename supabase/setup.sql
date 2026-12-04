@@ -6,7 +6,8 @@
 --   * 25 MB per file
 --   * photos and short videos only
 --   * 40 files total — after that, uploads are refused until you delete some
---   * nobody but you (from the dashboard) can delete or replace files
+--   * anyone can delete a file (the site has a delete button); nobody can
+--     replace one
 -- 40 × 25 MB = 1 GB, which is the free plan's storage. Free projects have no
 -- card on file and stop rather than bill you if you go over.
 
@@ -44,10 +45,18 @@ on storage.objects for insert
 to anon
 with check (bucket_id = 'brews' and public.brews_count() < 40);
 
--- Lets the site list what's in the bucket. No update or delete policy exists,
--- so visitors can't change or remove anything.
+-- Lets the site list what's in the bucket. No update policy exists, so
+-- visitors can't replace a file.
 drop policy if exists "brews: anyone can list" on storage.objects;
 create policy "brews: anyone can list"
 on storage.objects for select
+to anon
+using (bucket_id = 'brews');
+
+-- Lets anyone delete a file from the wall. Drop this policy to make deleting
+-- dashboard-only again.
+drop policy if exists "brews: anyone can delete" on storage.objects;
+create policy "brews: anyone can delete"
+on storage.objects for delete
 to anon
 using (bucket_id = 'brews');

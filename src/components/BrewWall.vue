@@ -3,9 +3,12 @@
  * "Your shots": a grid of photos and videos people have uploaded of their
  * espresso, plus the upload button. Renders nothing until Supabase is
  * configured (see src/lib/brews.ts and supabase/setup.sql).
+ *
+ * Each tile gets a delete button (with a confirm dialog), but only on the dev
+ * server; the deployed site never shows it.
  */
 import { onMounted, ref } from 'vue'
-import { ACCEPT, brewsEnabled, listBrews, uploadBrew, type Brew } from '@/lib/brews'
+import { ACCEPT, brewsEnabled, deleteBrew, listBrews, uploadBrew, type Brew } from '@/lib/brews'
 import { useReveal } from '@/composables/useParallax'
 
 const revealEl = useReveal()
@@ -31,6 +34,26 @@ async function onPick(event: Event) {
   busy.value = false
   if (input.value) input.value.value = ''
   message.value = error ? { text: error, error: true } : { text: 'Nice shot — it’s up.', error: false }
+  if (!error) await refresh()
+}
+
+const canDelete = import.meta.env.DEV
+const dialog = ref<HTMLDialogElement | null>(null)
+const pending = ref<Brew | null>(null)
+const deleting = ref(false)
+
+function askDelete(brew: Brew) {
+  pending.value = brew
+  dialog.value?.showModal()
+}
+
+async function confirmDelete() {
+  if (!pending.value) return
+  deleting.value = true
+  const error = await deleteBrew(pending.value.name)
+  deleting.value = false
+  dialog.value?.close()
+  message.value = error ? { text: error, error: true } : { text: 'Deleted.', error: false }
   if (!error) await refresh()
 }
 
@@ -62,7 +85,7 @@ onMounted(() => {
       <li
         v-for="brew in brews"
         :key="brew.name"
-        class="aspect-square overflow-hidden rounded-2xl border border-silver bg-paper"
+        class="relative aspect-square overflow-hidden rounded-2xl border border-silver bg-paper"
       >
         <video
           v-if="brew.isVideo"
@@ -74,8 +97,55 @@ onMounted(() => {
           preload="metadata"
         />
         <img v-else :src="brew.url" alt="Someone’s espresso" loading="lazy" class="h-full w-full object-cover" />
+        <button
+          v-if="canDelete"
+          type="button"
+          class="absolute right-2 bottom-2 grid size-9 place-items-center rounded-full bg-ink/80 text-paper transition-colors hover:bg-ink"
+          :class="{ 'bottom-12': brew.isVideo }"
+          aria-label="Delete"
+          title="Delete"
+          @click="askDelete(brew)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+          </svg>
+        </button>
       </li>
     </ul>
     <p v-else-if="!message" class="mt-10 text-sm text-steel">Nothing here yet. Be the first.</p>
+
+    <dialog
+      v-if="canDelete"
+      ref="dialog"
+      class="m-auto w-[min(22rem,calc(100%-3rem))] rounded-2xl bg-paper p-6 text-center text-ink shadow-xl backdrop:bg-ink/50"
+      @close="pending = null"
+    >
+      <img
+        v-if="pending && !pending.isVideo"
+        :src="pending.url"
+        alt=""
+        class="mx-auto mb-4 size-24 rounded-xl object-cover"
+      />
+      <p class="font-display text-2xl">Delete this {{ pending?.isVideo ? 'video' : 'photo' }}?</p>
+      <p class="mt-2 text-sm text-steel">It’s gone for good — there’s no undo.</p>
+      <div class="mt-6 flex justify-center gap-3">
+        <button
+          type="button"
+          class="rounded-full border border-silver px-5 py-2 text-sm font-medium hover:bg-peach"
+          :disabled="deleting"
+          @click="dialog?.close()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper hover:bg-mignon hover:text-ink disabled:opacity-60"
+          :disabled="deleting"
+          @click="confirmDelete"
+        >
+          {{ deleting ? 'Deleting…' : 'Delete' }}
+        </button>
+      </div>
+    </dialog>
   </section>
 </template>

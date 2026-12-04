@@ -57,3 +57,13 @@ export async function uploadBrew(file: File): Promise<string | null> {
   if (/row-level security|policy/i.test(error.message)) return 'The wall is full for now — ask whoever runs this site to clear some space.'
   return `Upload failed: ${error.message}`
 }
+
+/** Returns an error message to show, or null on success. */
+export async function deleteBrew(name: string): Promise<string | null> {
+  if (!supabase) return 'Uploads aren’t set up yet.'
+  const { data, error } = await supabase.storage.from(BUCKET).remove([name])
+  if (error) return `Couldn’t delete it: ${error.message}`
+  // Without a delete policy Supabase quietly removes nothing.
+  if (!data.length) return 'Couldn’t delete it — deleting isn’t allowed.'
+  return null
+}
