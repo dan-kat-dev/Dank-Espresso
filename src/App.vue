@@ -5,6 +5,7 @@ import StepSection from '@/components/StepSection.vue'
 import OutroSection from '@/components/OutroSection.vue'
 import TroubleSection from '@/components/TroubleSection.vue'
 import BrewWall from '@/components/BrewWall.vue'
+import StepNav from '@/components/StepNav.vue'
 </script>
 
 <template>
@@ -25,4 +26,6 @@ import BrewWall from '@/components/BrewWall.vue'
 
     <TroubleSection />
   </main>
+
+  <StepNav />
 </template>
