@@ -4,6 +4,7 @@ import HeroSection from '@/components/HeroSection.vue'
 import StepSection from '@/components/StepSection.vue'
 import OutroSection from '@/components/OutroSection.vue'
 import TroubleSection from '@/components/TroubleSection.vue'
+import BrewWall from '@/components/BrewWall.vue'
 </script>
 
 <template>
@@ -19,6 +20,8 @@ import TroubleSection from '@/components/TroubleSection.vue'
     />
 
     <OutroSection />
+
+    <BrewWall />
 
     <TroubleSection />
   </main>
