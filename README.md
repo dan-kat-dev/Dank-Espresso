@@ -98,3 +98,25 @@ are what create the depth).
 
 Seven colors and two fonts at the top of [`src/style.css`](src/style.css). Change
 them and the whole site follows.
+
+## Your shots (uploads)
+
+The "Your shots" section after the outro lets anyone upload a photo or short
+video of the espresso they made, and shows everyone's uploads in a grid. The
+files go straight into a public [Supabase](https://supabase.com) Storage bucket
+from the browser; there's no server of our own and no database table.
+
+The section stays hidden until it's set up:
+
+1. Make a free Supabase project.
+2. In its **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql). It
+   creates the bucket and the limits: 25 MB per file, photos/videos only, **40
+   files total**, and no deleting or replacing by visitors. Supabase enforces
+   these, so editing the page can't get around them.
+3. Copy `.env.example` to `.env.local` and fill in the project URL and anon
+   (publishable) key from **Project Settings → API**. Set the same two
+   variables wherever the site is built for production.
+
+To moderate, open **Storage → brews** in the dashboard and delete files. That
+also frees up room under the 40-file cap. To change the cap, edit the `40` in
+`setup.sql` and run it again.
