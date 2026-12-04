@@ -12,6 +12,7 @@
   --color-mignon: #ff7729; /* accent — Eureka Mignon orange, from eureka.co.it */
   --color-steel: #55585d; /* muted text — dark silver, readable on both */
   --color-silver: #c3c6ca; /* hairlines and borders — machine silver */
+  --color-hazard: #ffd23f; /* warnings only — sign yellow, always on ink, never on the page */
 
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, ui-serif, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

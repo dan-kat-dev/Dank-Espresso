@@ -12,7 +12,9 @@
  *              other. Keep each one short; the picture does the describing.
  *   warning  — ALWAYS visible in both modes. Only for things that break the
  *              equipment, hurt someone, or ruin the shot if missed. One line.
- *   tips     — optional pro tips. Hidden behind a little "Tip" bubble on the
+ *              Has a why worth explaining? Use `{ title, details }` instead of
+ *              a string: the title shows, the details open when it's tapped.
+ *   tips     — optional pro tips. Hidden behind a little "Pro tip" bubble on the
  *              picture. Nice-to-know, never required.
  *
  * Images: drop files into `public/images/` and set `image: '/images/foo.png'`.
@@ -28,7 +30,7 @@
  */
 
 /**
- * A pro tip. A plain string goes in the step's shared "Tip" bubble (bottom
+ * A pro tip. A plain string goes in the step's shared "Pro tip" bubble (bottom
  * right of the picture). Give it `at: [x, y]` — percent across / down the
  * image — to pin its own bubble on a spot in the photo instead.
  */
@@ -40,6 +42,12 @@ export type Tip = string | { text: string; at?: [number, number] }
  */
 export type Detail = string | { text: string; note: string }
 
+/**
+ * A warning. A plain string is the whole thing. Give it `details` and the
+ * title becomes tappable, opening the explanation underneath.
+ */
+export type Warning = string | { title: string; details: string }
+
 export interface Step {
   /** Used for the URL hash / anchor link. Keep it kebab-case. */
   id: string
@@ -50,7 +58,7 @@ export interface Step {
   /** The sub-steps, in order. One short sentence each. */
   details: Detail[]
   /** Always shown. Equipment damage, safety, or "this ruins it" only. */
-  warning?: string
+  warning?: Warning
   /** Optional pro tips, tucked behind a bubble on the image. */
   tips?: Tip[]
   /** Path under /public, e.g. '/images/grind.png'. Omit for a placeholder. */
@@ -76,7 +84,7 @@ export interface Fix {
   /** The sub-steps, in order. One short sentence each. */
   details: Detail[]
   /** Equipment damage, safety, or "this ruins it" only. */
-  warning?: string
+  warning?: Warning
 }
 
 export const gear = {
@@ -147,14 +155,20 @@ export const steps: Step[] = [
   },
   {
     id: 'load-grinder',
-    title: 'Switch on the grinder and add the beans',
+    title: 'Prepare the grinder',
     details: [
-      'The grinder’s power switch is at the bottom back corner of the right side. Flip it on.',
+      {
+        text: 'Turn on the grinder.',
+        note: 'The power switch is on the right side, in the bottom back corner.',
+      },
       'Pour the weighed beans into the grinder.',
       'Place the lid back on top of the hopper.',
     ],
-    warning:
-      'Leave the black knob on the top right alone — it should already be set. Using a different bean? Turning it even a fraction of a millimeter makes a big difference.',
+    warning: {
+      title: 'Don’t touch the black knob!',
+      details:
+        'It adjusts the grind size, and it should already be tuned for the beans currently in use. If you’re tuning for a new bean, be sure to move it in very small amounts — like a single millimeter at a time! I usually find success between “0” (for lighter roasts) and “0.5” (for darker roasts).',
+    },
     tips: [
       'The grind knob is only for dialing in or switching beans. Move it a little at a time.',
     ],
@@ -166,9 +180,11 @@ export const steps: Step[] = [
     id: 'portafilter',
     title: 'Set up the portafilter',
     details: [
-      'Take the portafilter with the open bottom — just a ring on a handle.',
-      'Drop in a clean basket. Right way up = the two locking tabs face up.',
-      'Fit the funnel on top with its gap facing forward, away from the handle.',
+      'Place the metal basket into the portafilter.',
+      {
+        text: 'Put the plastic funnel on top of the basket.',
+        note: 'Line up the notches. The opening should point away from the handle.',
+      },
     ],
     image: '/images/portafilter.jpg',
     imageRatio: '3/4',
@@ -180,9 +196,12 @@ export const steps: Step[] = [
     title: 'Grind',
     meta: '~15 s',
     details: [
-      'Rest the portafilter in the fork under the grinder. The funnel’s gap lines up with the spout.',
-      'Hold it level and nudge it forward until the basket rim presses the black rubber button. Grinding starts.',
-      'It runs about 15 seconds. The sound changes once all the beans are through.',
+      'Rest the portafilter in the fork under the grinder. The funnel’s gap lines up with the button.',
+      {
+        text: 'Hold it level and nudge it forward until the basket rim presses the black rubber button, which will start the grinding and the timer.',
+        note: 'One press is enough. Let go — no need to hold it in.',
+      },
+      'When the timer runs out, the grinder will stop automatically.',
     ],
     tips: [
       'Beans hanging up in the hopper? Rock the grinder a little or tap the top until they all go through.',
@@ -195,11 +214,11 @@ export const steps: Step[] = [
   },
   {
     id: 'pre-tamp',
-    title: 'Press lightly, then lift off the funnel',
+    title: 'Light tamp, remove the funnel',
     details: [
       'Set the portafilter flat on the counter, funnel still on.',
-      'Rest the tamper on the grounds and press gently — just enough to get them below the funnel’s lip, so nothing spills.',
-      'Lift the funnel off.',
+      'Gently rest the tamper on the grounds — just enough to get them below the funnel’s lip, so nothing will spill.',
+      'Remove the funnel.',
     ],
     image: '/images/pre-tamp.jpg',
     imageRatio: '3/4',
@@ -211,7 +230,7 @@ export const steps: Step[] = [
     title: 'Level',
     details: [
       'Set the leveler gently on the basket.',
-      'Spin it counterclockwise until it stops and sits on the basket rim.',
+      'Spin it clockwise until it stops and sits on the basket rim.',
       'Lift it off.',
     ],
     tips: ['The leveler’s depth is already set. Only change it when dialing in a new bean.'],

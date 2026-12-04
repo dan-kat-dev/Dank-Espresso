@@ -34,7 +34,7 @@ alternating left/right layout all follow automatically.
     'Turn the handle right until it points straight at you.',
   ],
   warning: 'Snug, not tight.',       // optional — ALWAYS shown
-  tips: [                            // optional — behind a "Tip" bubble on the image
+  tips: [                            // optional — behind a "Pro tip" bubble on the image
     'Look under the machine to see the slots.',
     { text: 'Pinned tip.', at: [62, 40] },  // own dot at x%, y% of the photo
   ],
@@ -61,7 +61,7 @@ checking the water tank.
 - **`warning`** shows in both modes, every time. Keep it to things that damage
   the machine, hurt someone, or ruin the shot, in one short line.
 - **`tips`** are nice-to-know extras like dialing in. Plain strings share one
-  "Tip" pill in the image's corner. Add `at: [x, y]` (percent of the image) to
+  "Pro tip" pill in the image's corner. Add `at: [x, y]` (percent of the image) to
   pin a tip to a spot in the photo once the real pictures exist.
 
 The original narrated walkthroughs the steps were written from are in
@@ -96,5 +96,32 @@ are what create the depth).
 
 ## Theme
 
-Six colors and two fonts at the top of [`src/style.css`](src/style.css). Change
+Seven colors and two fonts at the top of [`src/style.css`](src/style.css). Change
 them and the whole site follows.
+
+## Your shots (uploads)
+
+The "Your shots" section after the outro lets anyone upload a photo or short
+video of the espresso they made, and shows everyone's uploads in a grid. The
+files go straight into a public [Supabase](https://supabase.com) Storage bucket
+from the browser; there's no server of our own and no database table.
+
+The section stays hidden until it's set up:
+
+1. Make a free Supabase project.
+2. In its **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql). It
+   creates the bucket and the limits: 25 MB per file, photos/videos only, **40
+   files total**, and no replacing a file once it's up. Supabase enforces
+   these, so editing the page can't get around them.
+
+   Anyone can delete a file too, but the site only shows a delete button (with
+   a confirm dialog) on the dev server, `npm run dev`, never on the deployed
+   site.
+3. Copy `.env.example` to `.env.local` and fill in the project URL and anon
+   (publishable) key from **Project Settings → API**. Set the same two
+   variables wherever the site is built for production.
+
+To moderate, run `npm run dev` and use the delete button on a tile, or delete
+files under **Storage → brews** in the dashboard. That
+also frees up room under the 40-file cap. To change the cap, edit the `40` in
+`setup.sql` and run it again.
