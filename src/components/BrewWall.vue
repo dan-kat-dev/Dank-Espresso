@@ -6,6 +6,8 @@
  *
  * Each tile gets a delete button (with a confirm dialog), but only on the dev
  * server; the deployed site never shows it.
+ *
+ * Tapping a photo opens it full-size; tap anywhere or press Esc to close.
  */
 import { onMounted, ref } from 'vue'
 import { ACCEPT, brewsEnabled, deleteBrew, listBrews, uploadBrew, type Brew } from '@/lib/brews'
@@ -57,6 +59,14 @@ async function confirmDelete() {
   if (!error) await refresh()
 }
 
+const lightbox = ref<HTMLDialogElement | null>(null)
+const enlarged = ref<string | null>(null)
+
+function enlarge(url: string) {
+  enlarged.value = url
+  lightbox.value?.showModal()
+}
+
 onMounted(() => {
   if (brewsEnabled) refresh()
 })
@@ -96,7 +106,14 @@ onMounted(() => {
           playsinline
           preload="metadata"
         />
-        <img v-else :src="brew.url" alt="Someone’s espresso" loading="lazy" class="h-full w-full object-cover" />
+        <img
+          v-else
+          :src="brew.url"
+          alt="Someone’s espresso"
+          loading="lazy"
+          class="h-full w-full cursor-zoom-in object-cover"
+          @click="enlarge(brew.url)"
+        />
         <button
           v-if="canDelete"
           type="button"
@@ -113,6 +130,20 @@ onMounted(() => {
       </li>
     </ul>
     <p v-else-if="!message" class="mt-10 text-sm text-steel">Nothing here yet. Be the first.</p>
+
+    <dialog
+      ref="lightbox"
+      class="m-auto max-h-none max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-ink/90"
+      @click="lightbox?.close()"
+      @close="enlarged = null"
+    >
+      <img
+        v-if="enlarged"
+        :src="enlarged"
+        alt="Someone’s espresso, full size"
+        class="max-h-[90vh] max-w-[92vw] rounded-xl object-contain"
+      />
+    </dialog>
 
     <dialog
       v-if="canDelete"
