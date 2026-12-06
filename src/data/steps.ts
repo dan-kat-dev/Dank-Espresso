@@ -243,10 +243,13 @@ export const steps: Step[] = [
     id: 'tamp',
     title: 'Tamp',
     details: [
-      'Put the tamper back on the grounds.',
-      'Press straight down, evenly. Firm, but you’re not trying to break the counter.',
+      'Place tamper on puck.',
+      'Press straight down, even and firmly. Hard, but not ‘trying to break the counter’ hard.',
     ],
-    imageAlt: 'Pressing the tamper straight down into the basket.',
+    image: '/images/tamp.jpg',
+    imageRatio: '3/4',
+    imageAlt:
+      'A hand pressing the tamper straight down into the basket, with the portafilter resting on the edge of the counter.',
   },
   {
     id: 'lock-in',
@@ -258,7 +261,10 @@ export const steps: Step[] = [
     ],
     warning: 'Snug, not tight. Too tight can break it; too loose and it leaks.',
     tips: ['Not sure where the tabs go? Look up under the machine to see the slots.'],
-    imageAlt: 'The portafilter locked in, handle pointing straight out.',
+    image: '/images/lock-in.jpg',
+    imageRatio: '3/4',
+    imageAlt:
+      'A hand steadying the top of the machine while arrows show the portafilter lifted up into the machine (1), then turned right until the handle points straight out (2).',
   },
   {
     id: 'scale-and-cup',
